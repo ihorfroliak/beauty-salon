@@ -26,35 +26,38 @@ if (header) {
   window.addEventListener('scroll', onScroll, { passive: true });
 }
 
-// Плавна поява секцій при прокручуванні
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!reduceMotion && 'IntersectionObserver' in window) {
-  const targets = document.querySelectorAll(
-    '.section-eyebrow, .section-title, .prices-note, .service-card, .adv-card, .gallery-item, .review-card, .price-block, .about-text, .about-badge, .contacts-card, .services-cta'
-  );
-  const io = new IntersectionObserver((entries, obs) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        el.classList.add('reveal-in');
-        // Після появи прибираємо класи, інакше вони глушать hover-ефекти карток
-        el.addEventListener('transitionend', () => {
-          el.classList.remove('reveal', 'reveal-in');
-          el.style.transitionDelay = '';
-        }, { once: true });
-        obs.unobserve(el);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-  targets.forEach((el, i) => {
-    el.classList.add('reveal');
-    // невеликий каскад для сусідніх елементів
-    const delay = (i % 4) * 80;
-    el.style.transitionDelay = delay + 'ms';
-    io.observe(el);
-  });
+// Посилання на розділ прайсу розкриває його
+function openGroup(hash) {
+  const target = hash.length > 1 && document.getElementById(hash.slice(1));
+  if (target && target.matches('details')) target.open = true;
 }
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href^="#"]');
+  if (link) openGroup(link.getAttribute('href'));
+});
+openGroup(location.hash);
+
+// Вибір довжини волосся: один на всі таблиці. На телефоні видно лише обрану колонку.
+// Без JS таблиці показують усі колонки.
+const LENGTHS = ['I', 'II', 'III', 'IV', 'IV густе, V'];
+const priceGroups = document.querySelector('.price-groups');
+function setLength(value) {
+  priceGroups.dataset.len = value;
+  priceGroups.querySelectorAll('.len-picker input').forEach((input) => { input.checked = input.value === value; });
+}
+priceGroups.querySelectorAll('.len-table').forEach((table, t) => {
+  const picker = document.createElement('fieldset');
+  picker.className = 'len-picker';
+  picker.innerHTML = '<legend>Довжина волосся</legend>' + LENGTHS.map((label, i) => {
+    const end = 10 + i * 8; // що довше волосся, то довше пасмо на іконці
+    return `<label><input type="radio" name="len-${t}" value="${i + 1}"><span>`
+      + `<svg viewBox="0 0 24 46" aria-hidden="true">${[6, 12, 18].map((x) => `<path d="M${x} 2C${x - 5} ${end * 0.4} ${x + 5} ${end * 0.7} ${x} ${end}"/>`).join('')}</svg>`
+      + `${label}</span></label>`;
+  }).join('');
+  picker.addEventListener('change', (e) => setLength(e.target.value));
+  table.before(picker);
+});
+setLength('2');
 
 // Години роботи (за київським часом). Мають збігатися з текстом і JSON-LD в index.html
 const OPEN_HOUR = 9;
@@ -81,8 +84,8 @@ function renderOpenStatus() {
   else heroCta.textContent = 'Замовити дзвінок';
   if (statusEl) {
     statusEl.innerHTML = open
-      ? '<span class="status-dot" aria-hidden="true"></span>Зараз відчинено · до 21:00, без вихідних'
-      : '<span class="status-dot" aria-hidden="true"></span>Зараз зачинено · працюємо з 09:00 · <a href="#callback">замовте дзвінок</a>';
+      ? '<span class="status-dot" aria-hidden="true"></span>Зараз відчинено, працюємо до 21:00 без вихідних'
+      : '<span class="status-dot" aria-hidden="true"></span>Зараз зачинено, працюємо з 09:00. <a href="#callback">Замовте дзвінок</a>';
   }
   if (leadEl) {
     leadEl.textContent = open ? defaultLead : 'Зараз ми зачинені. Залиште номер — передзвонимо після 09:00.';
@@ -135,7 +138,7 @@ function track(event, data) {
 document.addEventListener('click', (e) => {
   const link = e.target.closest('a[href^="tel:"], a[href="#callback"]');
   if (!link) return;
-  const place = link.closest('.sticky-bar') ? 'sticky' : (link.closest('section[id], header[id]') || {}).id;
+  const place = link.closest('.sticky-bar') ? 'sticky' : (link.closest('details[id], section[id], header[id]') || {}).id;
   track(link.getAttribute('href') === '#callback' ? 'callback_open' : 'call_click', { place });
 });
 
