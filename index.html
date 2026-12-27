@@ -25,7 +25,7 @@
     "@context": "https://schema.org",
     "@type": "BeautySalon",
     "name": "Салон краси «Світлана»",
-    "telephone": "+380993653335",
+    "telephone": ["+380993653335", "+380676898558"],
     "address": { "@type": "PostalAddress", "addressLocality": "Київ", "addressCountry": "UA" },
     "openingHoursSpecification": {
       "@type": "OpeningHoursSpecification",
@@ -59,7 +59,8 @@
         <a href="#prices">Послуги та ціни</a>
         <a href="#dyes">Барвники</a>
         <a href="#contacts">Контакти</a>
-        <a href="tel:+380993653335" class="nav-call">Зателефонувати</a>
+        <a href="tel:+380993653335" class="nav-call">+38 (099) 365-33-35</a>
+        <a href="tel:+380676898558" class="nav-call">+38 (067) 689-85-58</a>
       </nav>
       <a href="tel:+380993653335" class="btn btn-call header-call"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> +38 (099) 365-33-35</a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav">
@@ -124,7 +125,10 @@
         <a href="tel:+380993653335" class="btn btn-call btn-lg"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Записатися телефоном</a>
         <a href="#prices" class="btn btn-ghost btn-lg">Подивитися ціни</a>
       </div>
-      <a href="tel:+380993653335" class="hero-phone">+38 (099) 365-33-35</a>
+      <p class="hero-phones">
+        <a href="tel:+380993653335" class="hero-phone">+38 (099) 365-33-35</a>
+        <a href="tel:+380676898558" class="hero-phone">+38 (067) 689-85-58</a>
+      </p>
       <p class="hero-hours" id="open-status">Щодня 09:00–21:00, без вихідних</p>
     </div>
   </section>
@@ -684,7 +688,10 @@
       <div class="contacts-text">
         <h2 class="section-title">Зателефонуйте нам</h2>
         <p class="contacts-lead">Підберемо зручний час і потрібного майстра.</p>
-        <a href="tel:+380993653335" class="phone-big">+38 (099) 365-33-35</a>
+        <p class="phones">
+          <a href="tel:+380993653335" class="phone-big">+38 (099) 365-33-35</a>
+          <a href="tel:+380676898558" class="phone-big">+38 (067) 689-85-58</a>
+        </p>
         <!-- Адреса: коли буде справжня, вписати сюди й у "address" в JSON-LD -->
         <dl class="contact-list">
           <div><dt>Години</dt><dd>Щодня 09:00–21:00, без вихідних</dd></div>

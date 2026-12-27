@@ -108,12 +108,15 @@ function showToast(message) {
 }
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   document.addEventListener('click', async (e) => {
-    if (!e.target.closest('a[href^="tel:"]')) return;
+    const link = e.target.closest('a[href^="tel:"]');
+    if (!link) return;
+    // Номерів два: беремо той, на який натиснули. +380991234567 → +38 (099) 123-45-67
+    const number = link.getAttribute('href').replace(/^tel:\+38(\d{3})(\d{3})(\d{2})(\d{2})$/, '+38 ($1) $2-$3-$4');
     try {
-      await navigator.clipboard.writeText(phoneText);
-      showToast(`Номер скопійовано: ${phoneText}`);
+      await navigator.clipboard.writeText(number);
+      showToast(`Номер скопійовано: ${number}`);
     } catch {
-      showToast(`Наш номер: ${phoneText}`);
+      showToast(`Наш номер: ${number}`);
     }
   });
 }

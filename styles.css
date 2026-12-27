@@ -123,10 +123,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
 }
 .hero-sub { max-width: 33rem; margin-bottom: 2.1rem; font-size: 1.08rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.hero-phones { display: flex; flex-wrap: wrap; gap: 0.2rem 1.8rem; margin-top: 1.8rem; }
 .hero-phone {
-  display: inline-block;
-  margin-top: 1.8rem;
-  font: 600 clamp(1.8rem, 3.6vw, 2.3rem)/1.2 var(--serif);
+  font: 600 clamp(1.7rem, 3vw, 2.1rem)/1.2 var(--serif);
+  white-space: nowrap;
   font-variant-numeric: lining-nums;
   color: var(--dark);
   text-decoration: none;
@@ -264,9 +264,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
 .section-dark .section-title { color: var(--white); }
 .contacts-inner { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; }
 .contacts-lead { margin: 0.9rem 0 1.4rem; }
+.phones { display: grid; gap: 0.5rem; margin-bottom: 1.8rem; }
 .phone-big {
-  display: inline-block;
-  margin-bottom: 1.8rem;
+  display: block;
+  width: fit-content;
   font: 600 clamp(2.1rem, 5vw, 3.2rem)/1.1 var(--serif);
   font-variant-numeric: lining-nums;
   color: var(--gold);
